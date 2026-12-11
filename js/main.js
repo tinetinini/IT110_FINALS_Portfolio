@@ -78,39 +78,3 @@ document.querySelector('#contact-form').addEventListener('submit', event => {
 
   status.textContent = 'Your letter is ready! Please send it through Gmail. ♡';
 });
-
-// Profile card carousel: buttons and direct card selection.
-const idPages = [...document.querySelectorAll('[data-id-page]')];
-const idTabs = [...document.querySelectorAll('[data-id-select]')];
-let idIndex = 0;
-
-function showIdCard(index) {
-  idIndex = (index + idPages.length) % idPages.length;
-  const headings = ['☆ MY PROFILE', '☆ MY SKILLS', '☆ MY WORK'];
-  const badges = ['Profile Card', 'Skill Card', 'Work Card'];
-
-  document.querySelector('.id-heading strong').textContent = headings[idIndex];
-  document.querySelector('.id-heading span').textContent = badges[idIndex];
-
-  idPages.forEach((page, i) => {
-    page.hidden = i !== idIndex;
-  });
-
-  idTabs.forEach((tab, i) => {
-    tab.setAttribute('aria-pressed', String(i === idIndex));
-  });
-}
-
-document.querySelector('#id-prev').addEventListener('click', () => {
-  showIdCard(idIndex - 1);
-});
-
-document.querySelector('#id-next').addEventListener('click', () => {
-  showIdCard(idIndex + 1);
-});
-
-idTabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    showIdCard(Number(tab.dataset.idSelect));
-  });
-});
